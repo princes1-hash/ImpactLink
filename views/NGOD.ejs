@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'ImpactLink - NGO Dashboard' %></title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#3a2cd1',       // Primary action color
+                            purple: '#4c1d95',     // Deep purple for premium button
+                            bg: '#f4f5f9',         // Main background
+                            sidebar: '#f8fafc',    // Sidebar background
+                            textMain: '#1e293b',   // Main text
+                            textMuted: '#64748b'   // Subtext
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased bg-brand-bg text-brand-textMain font-sans flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <div class="flex flex-1 max-w-[1600px] w-full mx-auto">
+        
+        <aside class="w-64 bg-brand-sidebar border-r border-slate-200 flex-col sticky top-[72px] h-[calc(100vh-72px)] shrink-0 hidden lg:flex py-6">
+            
+            <div class="px-6 flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-brand-blue flex items-center justify-center">
+                    <i class="ph-fill ph-squares-four text-2xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-brand-blue">Impact Dashboard</h2>
+                    <p class="text-xs text-brand-textMuted"><%= user.verificationStatus === 'verified' ? 'Verified NGO' : 'Pending Verification' %></p>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1.5">
+                <a href="/ngo/dashboard" class="flex items-center gap-3 px-4 py-2.5 bg-brand-blue text-white rounded-xl font-medium shadow-sm transition-colors">
+                    <i class="ph ph-squares-four text-lg"></i>
+                    Dashboard
+                </a>
+                <a href="/ngo/dashboard" class="flex items-center gap-3 px-4 py-2.5 text-brand-textMuted hover:bg-slate-100 hover:text-slate-900 rounded-xl font-medium transition-colors">
+                    <i class="ph ph-clipboard-text text-lg"></i>
+                    Applications
+                </a>
+                <a href="/ngo/dashboard" class="flex items-center gap-3 px-4 py-2.5 text-brand-textMuted hover:bg-slate-100 hover:text-slate-900 rounded-xl font-medium transition-colors">
+                    <i class="ph ph-kanban text-lg"></i>
+                    Projects
+                </a>
+                <a href="/ngo/dashboard" class="flex items-center gap-3 px-4 py-2.5 text-brand-textMuted hover:bg-slate-100 hover:text-slate-900 rounded-xl font-medium transition-colors">
+                    <i class="ph ph-chart-bar text-lg"></i>
+                    Analytics
+                </a>
+            </nav>
+
+            <div class="px-4 mt-auto space-y-4">
+                <div class="bg-[#4a148c] p-1 rounded-xl">
+                    <button class="w-full bg-[#5e35b1] text-white font-medium text-sm py-3 rounded-lg hover:bg-[#512da8] transition-colors shadow-sm">
+                        Upgrade to Premium
+                    </button>
+                </div>
+                <div class="space-y-1 pt-2 border-t border-slate-200">
+                    <a href="/" class="flex items-center gap-3 px-4 py-2 text-sm text-brand-textMuted hover:text-slate-900 transition-colors">
+                        <i class="ph ph-question text-lg"></i>
+                        Help Center
+                    </a>
+                    <a href="/logout" class="flex items-center gap-3 px-4 py-2 text-sm text-brand-textMuted hover:text-slate-900 transition-colors">
+                        <i class="ph ph-sign-out text-lg"></i>
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-8 lg:p-10 overflow-x-hidden">
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <h1 class="text-3xl font-bold text-slate-900 mb-2"><%= user.organizationName || 'NGO' %> Excellence Hub</h1>
+                    <p class="text-brand-textMuted text-sm leading-relaxed">
+                        Real-time oversight of your organization's health, volunteer momentum, and global project milestones.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button class="flex items-center gap-2 bg-white border border-slate-200 text-slate-700 px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-50 transition-colors shadow-sm">
+                        <i class="ph ph-download-simple"></i> Export Report
+                    </button>
+                    <a href="/ngo/projects/new" class="flex items-center gap-2 bg-brand-blue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#2c1eb3] transition-colors shadow-sm">
+                        <i class="ph ph-plus"></i> New Campaign
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Organization Health</h3>
+                        <i class="ph-bold ph-heart text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-3 mb-2">
+                            <span class="text-4xl font-bold text-slate-900 tracking-tight">94%</span>
+                            <span class="text-sm font-semibold text-green-600 flex items-center">
+                                <i class="ph-bold ph-arrow-up-right text-xs mr-0.5"></i> 2.4%
+                            </span>
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mb-5">Excellent administrative efficiency</p>
+                        <div class="w-full h-1.5 bg-green-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-green-600 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Total Impact Created</h3>
+                        <i class="ph-bold ph-globe text-brand-blue text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-4xl font-bold text-slate-900 tracking-tight"><%= stats.totalBeneficiaries || '1.2M' %></span>
+                            <span class="text-sm font-medium text-slate-500">Beneficiaries</span>
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mb-5">Surpassed annual goal by 15%</p>
+                        <div class="flex items-end gap-1.5 h-6">
+                            <div class="w-full bg-indigo-100 rounded-sm h-[40%]"></div>
+                            <div class="w-full bg-indigo-200 rounded-sm h-[60%]"></div>
+                            <div class="w-full bg-indigo-300 rounded-sm h-[45%]"></div>
+                            <div class="w-full bg-indigo-400 rounded-sm h-[80%]"></div>
+                            <div class="w-full bg-brand-blue rounded-sm h-[100%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Volunteer Retention</h3>
+                        <i class="ph-bold ph-users text-indigo-500 text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-3 mb-2">
+                            <span class="text-4xl font-bold text-slate-900 tracking-tight"><%= stats.retentionRate || '88%' %></span>
+                            <span class="text-sm font-semibold text-red-500 flex items-center">
+                                <i class="ph-bold ph-arrow-down-right text-xs mr-0.5"></i> 0.8%
+                            </span>
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mb-5">Higher than global NGO average (62%)</p>
+                        <div class="flex items-center">
+                            <div class="flex -space-x-2">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="User">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="User">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="User">
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 ml-3">+<%= stats.totalVolunteers || 24 %></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <div class="lg:col-span-3">
+                    <div class="flex items-end justify-between mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">Volunteer Pipeline</h2>
+                        <a href="/ngo/dashboard" class="text-sm font-semibold text-brand-blue hover:underline">View All Candidates</a>
+                    </div>
+                    
+                    <% 
+                        const applicants = recentApplications ? recentApplications.filter(a => a.status === 'pending') : [];
+                        const interviewing = recentApplications ? recentApplications.filter(a => a.status === 'interviewing') : [];
+                        const onboarded = recentApplications ? recentApplications.filter(a => a.status === 'accepted') : [];
+                    %>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">Applicants</h3>
+                                <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-0.5 rounded-md"><%= stats.pendingCount || applicants.length %></span>
+                            </div>
+                            
+                            <% if(applicants.length > 0) { %>
+                                <% applicants.forEach(app => { %>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-3 cursor-pointer hover:shadow-md transition-shadow">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1"><%= app.applicant.name %></h4>
+                                        <p class="text-xs text-slate-500 mb-3"><%= app.opportunity.title %></p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">
+                                                <%= app.applicant.skills && app.applicant.skills.length > 0 ? app.applicant.skills[0] : 'General' %>
+                                            </span>
+                                            <a href="/ngo/dashboard" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-dots-three text-lg"></i></a>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="text-center py-6 text-sm text-slate-400 font-medium">No pending applicants</div>
+                            <% } %>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">Interviewing</h3>
+                                <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-0.5 rounded-md"><%= interviewing.length %></span>
+                            </div>
+                            
+                            <% if(interviewing.length > 0) { %>
+                                <% interviewing.forEach(app => { %>
+                                    <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-l-brand-blue border-y border-r border-slate-100 mb-3 cursor-pointer">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4 class="font-bold text-slate-900 text-sm"><%= app.applicant.name %></h4>
+                                            <span class="text-[10px] font-bold text-brand-blue bg-indigo-50 px-1.5 py-0.5 rounded">Scheduled</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mb-3"><%= app.opportunity.title %></p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center text-xs font-medium text-slate-600 gap-1.5">
+                                                <i class="ph-bold ph-video-camera text-slate-400"></i> Interview
+                                            </div>
+                                            <a href="/ngo/dashboard" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-dots-three text-lg"></i></a>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="text-center py-6 text-sm text-slate-400 font-medium">No interviews scheduled</div>
+                            <% } %>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">Onboarded</h3>
+                                <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-0.5 rounded-md"><%= stats.acceptedCount || onboarded.length %></span>
+                            </div>
+                            
+                            <% if(onboarded.length > 0) { %>
+                                <% onboarded.forEach(app => { %>
+                                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-3 cursor-pointer hover:shadow-md transition-shadow">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1"><%= app.applicant.name %></h4>
+                                        <p class="text-xs text-slate-500 mb-3"><%= app.opportunity.title %></p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center text-xs font-bold text-green-600 gap-1.5">
+                                                <i class="ph-fill ph-check-circle"></i> Onboarded
+                                            </div>
+                                            <a href="/volunteer/dashboard" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-dots-three text-lg"></i></a>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="text-center py-6 text-sm text-slate-400 font-medium">No recent onboardings</div>
+                            <% } %>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-xl font-bold text-slate-900">Active Projects</h2>
+                            <a href="/ngo/projects/new" class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-brand-blue hover:bg-slate-50 transition-colors">
+                                <i class="ph-bold ph-plus"></i>
+                            </a>
+                        </div>
+
+                        <div class="space-y-8 flex-1">
+                            
+                            <% if (activeProjects && activeProjects.length > 0) { %>
+                                <% activeProjects.forEach((project, i) => { %>
+                                    <div>
+                                        <div class="flex items-start justify-between mb-1">
+                                            <h4 class="font-bold text-slate-900 text-sm w-[70%] leading-tight"><%= project.title %></h4>
+                                            <% 
+                                                let statusColor = "bg-green-100 text-green-800";
+                                                let statusText = "On Track";
+                                                if (i % 3 === 1) { statusColor = "bg-slate-200 text-slate-600"; statusText = "Staged"; }
+                                                if (i % 3 === 2) { statusColor = "bg-red-100 text-red-700"; statusText = "At Risk"; }
+                                            %>
+                                            <span class="<%= statusColor %> text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide text-center leading-tight">
+                                                <%= project.healthStatus || statusText %>
+                                            </span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mb-3"><%= project.location || 'Global' %> &bull; <%= project.category || 'Ongoing' %></p>
+                                        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                            <span>Progress</span><span><%= project.progress || Math.floor(Math.random() * 100) %>%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="h-full <%= i % 3 === 2 ? 'bg-red-500' : 'bg-brand-blue' %> rounded-full" style="width: <%= project.progress || Math.floor(Math.random() * 100) %>%"></div>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="text-center text-sm text-slate-500 mt-10">No active projects to display.</div>
+                            <% } %>
+
+                        </div>
+
+                        <a href="/ngo/projects/new" class="w-full mt-8 py-3 rounded-xl border-2 border-dashed border-slate-300 text-sm font-semibold text-slate-600 hover:border-brand-blue hover:text-brand-blue transition-colors flex items-center justify-center gap-2 bg-slate-50/50">
+                            <i class="ph-bold ph-plus"></i> Add New Project
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <div class="lg:pr-6">
+                    <h2 class="text-2xl font-bold text-brand-blue mb-4 tracking-tight">ImpactLink</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Precision engineering for global social infrastructure. Empowering NGOs with institutional-grade data tools.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-base font-bold text-slate-900 mb-6">Platform</h4>
+                    <ul class="space-y-4">
+                        <li><a href="/ngo/dashboard" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">NGO Portal</a></li>
+                        <li><a href="/impact" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Impact Report</a></li>
+                        <li><a href="/careers" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-base font-bold text-slate-900 mb-6">Legal</h4>
+                    <ul class="space-y-4">
+                        <li><a href="/privacy" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-base font-bold text-slate-900 mb-6">Newsletter</h4>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Get curated impact insights delivered monthly.
+                    </p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Email address" required
+                            class="flex-1 bg-slate-100 border-none px-4 py-2.5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 placeholder:text-slate-500">
+                        <button type="submit" class="bg-brand-blue text-white px-4 rounded-lg flex items-center justify-center hover:bg-[#2c1eb3] transition-colors">
+                            <i class="ph-bold ph-paper-plane-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-slate-100 text-xs text-slate-500">
+                &copy; 2026 ImpactLink. Engineering excellence for global social impact.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

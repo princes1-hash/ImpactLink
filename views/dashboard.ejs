@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { dark: '#0f172a', primary: '#3a2cd1', bg: '#f8fafc' } } } } }
+    </script>
+</head>
+<body class="antialiased bg-brand-bg text-slate-800 flex min-h-screen">
+
+    <aside class="w-64 bg-brand-dark flex-col h-screen sticky top-0 shrink-0 hidden lg:flex text-slate-300">
+        <div class="p-8 pb-8">
+            <h1 class="text-xl font-bold text-white tracking-tight">ImpactLink</h1>
+            <div class="text-[10px] font-bold text-emerald-400 mt-1 uppercase tracking-widest flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div> System Admin
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-3 bg-white/10 text-white rounded-xl font-medium transition-colors">
+                <i class="ph ph-squares-four text-xl"></i> Overview
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="ph ph-buildings text-xl"></i> NGO Verification
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="ph ph-users text-xl"></i> User Management
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="ph ph-shield-warning text-xl"></i> Moderation
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <a href="/logout" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="ph ph-sign-out text-xl"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto w-full">
+        <div class="max-w-[1400px] mx-auto p-6 lg:p-10">
+            
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Platform Command Center</h2>
+                <p class="text-slate-500 text-sm">Monitor platform health, verify institutions, and enforce community guidelines.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Volunteers</h3>
+                    <div class="text-3xl font-bold text-slate-900"><%= stats.volunteers %></div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">NGOs</h3>
+                    <div class="text-3xl font-bold text-slate-900"><%= stats.ngos %></div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Projects</h3>
+                    <div class="text-3xl font-bold text-slate-900"><%= stats.projects %></div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Applications</h3>
+                    <div class="text-3xl font-bold text-slate-900"><%= stats.applications %></div>
+                </div>
+                <div class="bg-brand-primary rounded-2xl p-6 shadow-sm border border-indigo-600 text-white">
+                    <h3 class="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-2">Impact Hours</h3>
+                    <div class="text-3xl font-bold text-white"><%= stats.hours.toLocaleString() %></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                
+                <div class="xl:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="ph-fill ph-seal-warning text-amber-500 text-xl"></i> Pending NGO Verifications
+                        </h3>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"><%= pendingNgos.length %> Pending</span>
+                    </div>
+                    
+                    <div class="p-0">
+                        <% if(pendingNgos.length > 0) { %>
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 font-medium">
+                                    <tr>
+                                        <th class="px-6 py-4">Organization Name</th>
+                                        <th class="px-6 py-4">Email Contact</th>
+                                        <th class="px-6 py-4">Applied Date</th>
+                                        <th class="px-6 py-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <% pendingNgos.forEach(ngo => { %>
+                                        <tr class="hover:bg-slate-50 transition-colors">
+                                            <td class="px-6 py-4 font-bold text-slate-900"><%= ngo.organizationName %></td>
+                                            <td class="px-6 py-4 text-slate-600"><%= ngo.email %></td>
+                                            <td class="px-6 py-4 text-slate-500"><%= new Date(ngo.createdAt).toLocaleDateString() %></td>
+                                            <td class="px-6 py-4 text-right">
+                                                <form action="/admin/ngo/<%= ngo._id %>/verify" method="POST" class="inline-flex gap-2">
+                                                    <button type="submit" name="action" value="reject" class="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors">Reject</button>
+                                                    <button type="submit" name="action" value="approve" class="px-3 py-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">Verify NGO</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        <% } else { %>
+                            <div class="p-10 text-center text-slate-500">Queue is clear. No pending verifications.</div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-1 bg-white rounded-3xl shadow-sm border border-slate-200 flex flex-col">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/50">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="ph-fill ph-shield-check text-brand-primary text-xl"></i> Project Moderation
+                        </h3>
+                    </div>
+                    
+                    <div class="p-6 flex-1 overflow-y-auto max-h-[500px]">
+                        <div class="space-y-4">
+                            <% recentProjects.forEach(project => { %>
+                                <div class="p-4 rounded-xl border border-slate-100 hover:border-slate-200 transition-colors">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-slate-900 text-sm"><%= project.title %></h4>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400"><%= project.status %></span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mb-3"><%= project.ngo ? project.ngo.organizationName : 'Unknown NGO' %></p>
+                                    
+                                    <div class="flex justify-between items-center mt-3 pt-3 border-t border-slate-50">
+                                        <a href="/opportunities/<%= project._id %>" target="_blank" class="text-xs font-semibold text-brand-primary hover:underline">View Live</a>
+                                        
+                                        <form action="/admin/projects/<%= project._id %>/remove" method="POST" onsubmit="return confirm('WARNING: This will permanently delete the project and all associated applications. Proceed?');">
+                                            <button type="submit" class="text-xs font-semibold text-red-500 hover:text-red-700 hover:underline">Takedown</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

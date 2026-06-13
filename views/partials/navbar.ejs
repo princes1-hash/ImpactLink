@@ -1,0 +1,89 @@
+<nav class="bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-6">
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <span class="font-bold text-lg">IL</span>
+                    </div>
+                    <span class="text-lg font-semibold tracking-wide">ImpactLink</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="/opportunities" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">Opportunities</a>
+                    <a href="/opportunities" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">NGOs</a>
+                    <a href="/impact/leaderboard" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">Impact</a>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-3">
+                    <% if (locals.currentUser) { %>
+                        <a href="/profile" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">Profile</a>
+                        <a href="/<%= currentUser.role === 'volunteer' ? 'volunteer' : currentUser.role %>/dashboard" class="px-4 py-2 rounded-md bg-white text-[#4f46e5] font-medium hover:opacity-95 transition">Dashboard</a>
+                        <a href="/logout" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">Sign Out</a>
+                    <% } else { %>
+                        <a href="/login" class="px-4 py-2 rounded-md bg-white text-[#4f46e5] font-medium hover:opacity-95 transition">Login</a>
+                        <a href="/register" class="px-3 py-2 rounded-md text-sm hover:bg-white/20 transition">Register</a>
+                    <% } %>
+                </div>
+
+                <button id="nav-toggle" class="md:hidden inline-flex items-center justify-center p-2 rounded-md hover:bg-white/20 transition" aria-expanded="false">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden pb-4">
+            <div class="space-y-1 px-2">
+                <a href="/opportunities" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Opportunities</a>
+                <a href="/opportunities" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">NGOs</a>
+                <a href="/impact/leaderboard" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Impact</a>
+                <% if (locals.currentUser) { %>
+                    <a href="/profile" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Profile</a>
+                    <a href="/<%= currentUser.role === 'volunteer' ? 'volunteer' : currentUser.role %>/dashboard" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Dashboard</a>
+                    <a href="/logout" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Sign Out</a>
+                <% } else { %>
+                    <a href="/login" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Login</a>
+                    <a href="/register" class="block px-3 py-2 rounded-md text-base hover:bg-white/10">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div id="global-toast" class="fixed right-4 bottom-6 z-60 hidden">
+        <div id="global-toast-inner" class="max-w-xs w-full px-4 py-3 rounded-lg shadow-lg text-sm font-medium"></div>
+    </div>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('nav-toggle');
+            const menu = document.getElementById('mobile-menu');
+            if (btn) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+            window.showToast = function (message, type = 'success', duration = 2500) {
+                const container = document.getElementById('global-toast');
+                const inner = document.getElementById('global-toast-inner');
+                if (!container || !inner) return;
+                inner.textContent = message;
+                inner.className = 'max-w-xs w-full px-4 py-3 rounded-lg shadow-lg text-sm font-medium';
+                if (type === 'success') {
+                    inner.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-100');
+                } else if (type === 'error') {
+                    inner.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-100');
+                } else {
+                    inner.classList.add('bg-slate-800', 'text-white');
+                }
+                container.classList.remove('hidden');
+                setTimeout(() => {
+                    container.classList.add('hidden');
+                }, duration);
+            };
+        })();
+    </script>
+</nav>
+</nav>

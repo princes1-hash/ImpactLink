@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { blue: '#4a3aff', bg: '#f4f5f9', textMain: '#1e293b' } } } } }
+    </script>
+</head>
+<body class="antialiased bg-brand-bg text-brand-textMain font-sans flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+
+    <main class="flex-1 max-w-[1000px] w-full mx-auto px-6 py-12">
+        
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-100 text-brand-blue mb-6 shadow-inner">
+                <i class="ph-fill ph-trophy text-3xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight mb-4">Global Impact Leaderboard</h1>
+            <p class="text-slate-500 max-w-xl mx-auto">
+                Celebrating the visionaries and engineers dedicating their time to solve the world's most pressing challenges.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+            
+            <div class="grid grid-cols-12 gap-4 p-6 bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <div class="col-span-1 text-center">Rank</div>
+                <div class="col-span-5">Volunteer</div>
+                <div class="col-span-2 text-right">Projects</div>
+                <div class="col-span-2 text-right">Hours</div>
+                <div class="col-span-2 text-right">Impact Score</div>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+                <% if(leaderboard && leaderboard.length > 0) { %>
+                    <% leaderboard.forEach((v, index) => { %>
+                        
+                        <% 
+                            let rowClass = "hover:bg-slate-50 transition-colors";
+                            let rankColor = "text-slate-400 font-semibold";
+                            let scoreColor = "text-slate-900";
+                            
+                            if (index === 0) { 
+                                rowClass = "bg-amber-50/30 hover:bg-amber-50"; 
+                                rankColor = "text-amber-500 font-bold text-lg";
+                                scoreColor = "text-amber-600";
+                            }
+                            if (index === 1) { 
+                                rankColor = "text-slate-400 font-bold text-lg"; 
+                            }
+                            if (index === 2) { 
+                                rankColor = "text-orange-400 font-bold text-lg"; 
+                            }
+                        %>
+
+                        <div class="grid grid-cols-12 gap-4 p-6 items-center <%= rowClass %>">
+                            <div class="col-span-1 text-center <%= rankColor %>">
+                                #<%= index + 1 %>
+                            </div>
+                            
+                            <div class="col-span-5 flex items-center gap-4">
+                                <img src="<%= v.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' %>" class="w-12 h-12 rounded-full border border-slate-200 object-cover">
+                                <div>
+                                    <h3 class="font-bold text-slate-900"><%= v.name %></h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <% if(v.badges && v.badges.length > 0) { %>
+                                            <% v.badges.slice(0, 3).forEach(badge => { %>
+                                                <i class="<%= badge.icon %> text-<%= badge.color %>-500 text-sm" title="<%= badge.name %>"></i>
+                                            <% }) %>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-span-2 text-right font-medium text-slate-600">
+                                <%= v.uniqueProjectsCount %>
+                            </div>
+                            
+                            <div class="col-span-2 text-right font-medium text-slate-600">
+                                <%= v.totalHours.toFixed(1) %>h
+                            </div>
+                            
+                            <div class="col-span-2 text-right font-bold text-lg <%= scoreColor %>">
+                                <%= v.totalImpact.toLocaleString() %>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="p-12 text-center text-slate-500">
+                        No verified impact data available yet.
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+    </main>
+
+  
+</body>
+</html>

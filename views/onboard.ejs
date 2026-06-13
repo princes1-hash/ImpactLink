@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImpactLink - Onboarding</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#3a2cd1',    // Primary blue/indigo
+                            bg: '#f8f9fc',      // Very light grayish blue for main bg
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .skill-pill.active {
+            background-color: #f0f2ff;
+            border-color: #3a2cd1;
+            color: #3a2cd1;
+            box-shadow: 0 0 0 1px #3a2cd1;
+        }
+    </style>
+</head>
+
+<body class="antialiased bg-brand-bg text-slate-800 font-sans flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <main class="flex-1 w-full max-w-[800px] mx-auto px-6 py-12 lg:py-16">
+        
+        <div class="mb-10">
+            <div class="text-xs font-bold text-brand-blue tracking-widest uppercase mb-3">Step 1 of 3</div>
+            
+            <div class="flex items-end justify-between mb-4">
+                <h1 class="text-4xl font-bold text-slate-900 tracking-tight">Select your skills</h1>
+                <span class="text-xs font-mono text-slate-500 mb-1">33% Complete</span>
+            </div>
+            
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-blue rounded-full" style="width: 33%;"></div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 sm:p-12">
+            
+            <h2 class="text-lg font-medium text-slate-800 mb-8">
+                Which expertise do you bring to the mission? Choose all that apply.
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <div>
+                    <h3 class="text-[11px] font-bold text-slate-400 tracking-widest uppercase mb-4">Technical</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Software Engineering
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Data Science
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Cybersecurity
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            UI/UX Design
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-[11px] font-bold text-slate-400 tracking-widest uppercase mb-4">Strategic</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Project Management
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Grant Writing
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Legal Counsel
+                        </button>
+                        <button class="skill-pill px-4 py-2 rounded-full border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                            Financial Audit
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="border-slate-100 mt-12 mb-8">
+
+            <div class="flex justify-end">
+                <button class="bg-brand-blue text-white px-6 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-[#2c1eb3] transition-colors shadow-sm">
+                    Continue to Causes <i class="ph-bold ph-arrow-right text-lg"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 px-6 lg:px-12 mt-auto">
+        <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 text-center md:text-left">
+                <span class="text-lg font-bold text-brand-blue tracking-tight">ImpactLink</span>
+                <span class="hidden md:inline text-slate-300">|</span>
+                <span class="text-sm text-slate-500">&copy; 2024 ImpactLink. Engineering excellence for global social impact.</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Privacy Policy</a>
+                <a href="#" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">Terms of Service</a>
+                <a href="#" class="text-sm text-slate-600 hover:text-brand-blue transition-colors">NGO Portal</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pills = document.querySelectorAll('.skill-pill');
+            
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    pill.classList.toggle('active');
+                    
+                    const isPressed = pill.classList.contains('active');
+                    pill.setAttribute('aria-pressed', isPressed);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

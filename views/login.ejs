@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Impact Revolution</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#4f46e5', 
+                            dark: '#1e1b4b', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased text-slate-800 selection:bg-brand-blue selection:text-white">
+
+    <%- include('partials/navbar') %>
+
+    <div class="flex min-h-screen bg-[#f8fafc]">
+        
+        <div class="hidden lg:flex w-1/2 relative bg-gradient-to-br from-[#1a153a] via-[#1e1b4b] to-[#110e24] p-16 flex-col justify-center overflow-hidden text-white">
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-brand-blue/20 blur-[120px]"></div>
+                <div class="absolute bottom-[10%] -right-[20%] w-[60%] h-[60%] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+            </div>
+
+            <div class="relative z-10 max-w-lg mx-auto w-full">
+                <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm text-xs font-medium tracking-wide mb-8">
+                    The Global Standard for NGO Impact
+                </div>
+
+                <h1 class="text-4xl xl:text-5xl font-bold mb-6 leading-tight">
+                    Join the impact revolution.
+                </h1>
+                <p class="text-indigo-100/70 text-lg mb-12 leading-relaxed max-w-md">
+                    Connecting institutional excellence with social missions through high-precision engineering and visionary leadership.
+                </p>
+
+                <div class="grid grid-cols-2 gap-5 mb-10">
+                    <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 backdrop-blur-md hover:bg-white/[0.05] transition-colors duration-300">
+                        <div class="flex items-center gap-2 text-indigo-200/80 text-sm font-medium mb-3">
+                            <i class="ph-fill ph-globe-hemisphere-west text-emerald-400"></i> NGO Reach
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-4">2.4k+</div>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-400 h-full w-[75%] rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 backdrop-blur-md hover:bg-white/[0.05] transition-colors duration-300">
+                        <div class="flex items-center gap-2 text-indigo-200/80 text-sm font-medium mb-3">
+                            <i class="ph-fill ph-lightning text-indigo-400"></i> Capital Deployed
+                        </div>
+                        <div class="text-3xl font-bold text-white mb-4">$1.2B</div>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-indigo-400 h-full w-[45%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative h-48 rounded-2xl overflow-hidden border border-white/10 group">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Dashboard Graphic" class="w-full h-full object-cover opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1a153a] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-5 right-5">
+                        <p class="text-white/80 text-sm italic font-medium">"Building the infrastructure for a better tomorrow, today."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-8 sm:p-12 lg:p-16 relative">
+            
+            <div class="w-full max-w-md mx-auto relative z-10">
+                <div class="w-12 h-12 bg-brand-blue rounded-xl flex items-center justify-center text-white mb-8 shadow-lg shadow-brand-blue/30">
+                    <i class="ph-bold ph-link text-xl"></i>
+                </div>
+
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Welcome back</h2>
+                <p class="text-slate-500 mb-10 font-medium text-sm sm:text-base">Access your institutional impact dashboard.</p>
+
+                <% if (success_msg && success_msg.length > 0) { %>
+                    <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-700 text-sm">
+                        <%= success_msg %>
+                    </div>
+                    <script>
+                        if (typeof showToast === 'function') {
+                            showToast('<%= success_msg.replace(/'/g, "\\'") %>', 'success');
+                            document.currentScript.previousElementSibling.style.display = 'none';
+                        }
+                    </script>
+                <% } %>
+                <% if (error_msg && error_msg.length > 0) { %>
+                    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-700 text-sm">
+                        <%= error_msg %>
+                    </div>
+                    <script>
+                        if (typeof showToast === 'function') {
+                            showToast('<%= error_msg.replace(/'/g, "\\'") %>', 'error');
+                            document.currentScript.previousElementSibling.style.display = 'none';
+                        }
+                    </script>
+                <% } %>
+                <% if (error && error.length > 0) { %>
+                    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-700 text-sm">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+                    
+                    <form id="signin-form" action="/login" method="POST" class="space-y-4">
+                        
+                        <div>
+                            <label for="email" class="sr-only">Email Address</label>
+                            <input type="email" name="email" id="email" placeholder="Email Address" required
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all duration-200 placeholder:text-slate-400">
+                        </div>
+                        
+                        <div>
+                            <label for="password" class="sr-only">Password</label>
+                            <div class="relative">
+                                <input type="password" name="password" id="password" placeholder="Password" required
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all duration-200 placeholder:text-slate-400">
+                                <button type="button" id="toggle-password" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none" aria-label="Toggle password visibility">
+                                    <i class="ph ph-eye text-lg" id="eye-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-right pb-2">
+                            <a href="/forgot-password" class="text-sm font-semibold text-brand-blue hover:text-indigo-700 hover:underline transition-colors">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-brand-blue text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-indigo-700 hover:shadow-lg hover:shadow-brand-blue/30 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none">
+                            <span id="btn-text">Sign In</span> <i class="ph-bold ph-arrow-right" id="btn-icon"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="text-center mt-10">
+                    <p class="text-slate-600 text-sm">
+                        Don't have an account? 
+                        <a href="/register" class="text-brand-blue font-bold hover:underline ml-1">Create Account</a>
+                    </p>
+                </div>
+
+                <div class="flex justify-center items-center gap-8 mt-12 text-slate-400 text-xs font-medium">
+                    <div class="flex items-center gap-1.5 hover:text-slate-600 transition-colors cursor-default">
+                        <i class="ph ph-lock-key"></i> Secure Encryption
+                    </div>
+                    <div class="flex items-center gap-1.5 hover:text-slate-600 transition-colors cursor-default">
+                        <i class="ph ph-shield-check"></i> ISO 27001
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pwdInput = document.getElementById('password');
+        const toggleBtn = document.getElementById('toggle-password');
+        const eyeIcon = document.getElementById('eye-icon');
+
+        toggleBtn.addEventListener('click', () => {
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.classList.remove('ph-eye');
+                eyeIcon.classList.add('ph-eye-closed');
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.classList.remove('ph-eye-closed');
+                eyeIcon.classList.add('ph-eye');
+            }
+        });
+
+        const signinForm = document.getElementById('signin-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+
+        signinForm.addEventListener('submit', () => {
+            submitBtn.disabled = true;
+            btnText.innerText = "Signing In...";
+            btnIcon.className = "ph-bold ph-spinner animate-spin text-lg";
+        });
+    </script>
+</body>
+</html>

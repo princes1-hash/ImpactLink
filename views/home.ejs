@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImpactLink | Connect Skills. Create Impact.</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff0ff',
+                            100: '#e0e2ff',
+                            500: '#4f46e5', // Primary Blue/Purple
+                            600: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle whitish background pattern */
+        body {
+            background-color: #fafbfc;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Custom smooth utilities */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.15);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+        .img-hover-zoom img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <%- include('partials/navbar') %>
+
+    <header class="pt-40 pb-20 px-6 text-center max-w-4xl mx-auto relative">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-full h-[500px] bg-brand-50 rounded-full blur-3xl -z-10 opacity-60 pointer-events-none"></div>
+        
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-brand-100 text-brand-600 text-xs font-bold tracking-wide uppercase mb-8 shadow-sm">
+            Visionary Engineering for Social Good
+        </span>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+            Connect Skills. <br>
+            <span class="text-brand-600">Create Impact.</span>
+        </h1>
+        
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+            ImpactLink bridges the gap between top-tier technical expertise and global NGOs, enabling high-stakes engineering solutions for the world's most pressing challenges.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="/register" class="bg-brand-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-brand-500 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 transform hover:-translate-y-1">
+                Join the Mission
+            </a>
+            <a href="/opportunities" class="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-semibold hover:border-brand-300 hover:text-brand-600 hover:shadow-md transition-all duration-300 transform hover:-translate-y-1">
+                View Opportunities
+            </a>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-6 pb-24 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Volunteers Matched</p>
+                <h3 class="text-4xl font-extrabold text-slate-900 mb-4 group-hover:text-brand-600 transition-colors">12.5k+</h3>
+                <div class="h-1 w-8 bg-brand-600 rounded-full"></div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">NGOs Onboarded</p>
+                <h3 class="text-4xl font-extrabold text-slate-900 mb-4 group-hover:text-emerald-600 transition-colors">840</h3>
+                <div class="h-1 w-8 bg-emerald-500 rounded-full"></div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Hours Contributed</p>
+                <h3 class="text-4xl font-extrabold text-slate-900 mb-4 group-hover:text-purple-600 transition-colors">2.1M</h3>
+                <div class="h-1 w-8 bg-purple-500 rounded-full"></div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Lives Impacted</p>
+                <h3 class="text-4xl font-extrabold text-slate-900 mb-4 group-hover:text-rose-600 transition-colors">15M+</h3>
+                <div class="h-1 w-8 bg-rose-500 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 border-y border-slate-100 bg-white/50 backdrop-blur-md overflow-hidden text-center relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Trusted NGO Partners</p>
+            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="flex items-center gap-2 font-bold text-xl hover:text-brand-600 transition-colors cursor-default"><i class="ph-fill ph-globe-hemisphere-west text-2xl"></i> GreenEarth</div>
+                <div class="flex items-center gap-2 font-bold text-xl hover:text-brand-600 transition-colors cursor-default"><i class="ph-fill ph-heartbeat text-2xl"></i> CareLink</div>
+                <div class="flex items-center gap-2 font-bold text-xl hover:text-brand-600 transition-colors cursor-default"><i class="ph-fill ph-book-open text-2xl"></i> EduFound</div>
+                <div class="flex items-center gap-2 font-bold text-xl hover:text-brand-600 transition-colors cursor-default"><i class="ph-fill ph-drop text-2xl"></i> AquaPure</div>
+                <div class="flex items-center gap-2 font-bold text-xl hover:text-brand-600 transition-colors cursor-default"><i class="ph-fill ph-buildings text-2xl"></i> UrbanShift</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-transparent py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Precision-Built for Purpose</h2>
+                <p class="text-slate-500">Our infrastructure ensures that every contribution is maximized through technical rigor and outcome-focused tracking.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm card-hover">
+                    <div class="h-12 w-12 bg-emerald-50 rounded-2xl shadow-sm flex items-center justify-center mb-6 border border-emerald-100">
+                        <i class="ph ph-shield-check text-2xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Institutional Vetting</h3>
+                    <p class="text-slate-500 leading-relaxed">We rigorously screen both experts and organizations to ensure the highest standards of delivery and ethics.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm card-hover">
+                    <div class="h-12 w-12 bg-brand-50 rounded-2xl shadow-sm flex items-center justify-center mb-6 border border-brand-100">
+                        <i class="ph ph-chart-line-up text-2xl text-brand-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Impact Metrics</h3>
+                    <p class="text-slate-500 leading-relaxed">Real-time dashboards tracking carbon offset, educational reach, and healthcare outcomes for every project.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm card-hover">
+                    <div class="h-12 w-12 bg-teal-50 rounded-2xl shadow-sm flex items-center justify-center mb-6 border border-teal-100">
+                        <i class="ph ph-network text-2xl text-teal-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Skill Ecosystem</h3>
+                    <p class="text-slate-500 leading-relaxed">Connect with cross-functional teams of engineers, data scientists, and designers dedicated to social impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex items-end justify-between mb-12">
+            <div>
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Success Stories</h2>
+                <p class="text-slate-500">Witness the tangible outcomes of collaborative innovation.</p>
+            </div>
+            <div class="flex gap-3 hidden md:flex">
+                <button class="h-10 w-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:border-brand-300 hover:text-brand-600 transition-colors shadow-sm"><i class="ph ph-caret-left"></i></button>
+                <button class="h-10 w-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-900 hover:border-brand-300 hover:text-brand-600 transition-colors shadow-sm"><i class="ph ph-caret-right"></i></button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-[2rem] p-4 shadow-sm border border-slate-100 card-hover group cursor-pointer img-hover-zoom">
+                <div class="relative w-full h-56 rounded-3xl overflow-hidden mb-6 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15f?auto=format&fit=crop&w=800&q=80" alt="Water Filter" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
+                        <i class="ph ph-map-pin"></i> Sub-Saharan Africa
+                    </div>
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Solar-Mesh Filtration</h3>
+                    <p class="text-slate-500 text-sm mb-6 line-clamp-2">Implementing decentralized solar-powered water purifiers that serve over 5,000 households.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full border border-teal-100">Water Access</span>
+                        <span class="text-brand-600 text-sm font-semibold flex items-center group-hover:translate-x-1 transition-transform">Read Story <i class="ph ph-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-4 shadow-sm border border-slate-100 card-hover group cursor-pointer img-hover-zoom">
+                <div class="relative w-full h-56 rounded-3xl overflow-hidden mb-6 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1527689638836-411945a2b57c?auto=format&fit=crop&w=800&q=80" alt="Drone" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
+                        <i class="ph ph-map-pin"></i> Southeast Asia
+                    </div>
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">MedLink Drone Network</h3>
+                    <p class="text-slate-500 text-sm mb-6 line-clamp-2">Autonomous aerial vehicles delivering critical vaccines and blood supplies to isolated island communities.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full border border-emerald-100">Healthcare</span>
+                        <span class="text-brand-600 text-sm font-semibold flex items-center group-hover:translate-x-1 transition-transform">Read Story <i class="ph ph-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-4 shadow-sm border border-slate-100 card-hover group cursor-pointer img-hover-zoom">
+                <div class="relative w-full h-56 rounded-3xl overflow-hidden mb-6 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data Map" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
+                        <i class="ph ph-map-pin"></i> Europe Central
+                    </div>
+                </div>
+                <div class="px-2 pb-2">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">AI-Driven Relief Mapping</h3>
+                    <p class="text-slate-500 text-sm mb-6 line-clamp-2">Leveraging predictive analytics to optimize humanitarian aid distribution during crisis events.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full border border-blue-100">Data Science</span>
+                        <span class="text-brand-600 text-sm font-semibold flex items-center group-hover:translate-x-1 transition-transform">Read Story <i class="ph ph-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-5xl mx-auto relative z-10">
+        <div class="bg-white rounded-[3rem] p-16 md:p-24 text-center border border-slate-100 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-50 rounded-full blur-3xl -z-10 transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-50 rounded-full blur-3xl -z-10 transform -translate-x-1/2 translate-y-1/2"></div>
+            
+            <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+                Ready to Engineer a <br>
+                <span class="text-brand-600">Better Future?</span>
+            </h2>
+            <p class="text-slate-500 max-w-xl mx-auto mb-10 text-lg">
+                Join a community of 50,000+ technical leaders making an actual difference in the world.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/register" class="bg-brand-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-brand-500 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 transform hover:-translate-y-1">
+                    Get Started Now
+                </a>
+                <a href="/login" class="bg-white text-slate-700 border border-slate-200 px-10 py-4 rounded-full font-bold text-lg hover:border-brand-300 hover:text-brand-600 hover:shadow-md transition-all duration-300 transform hover:-translate-y-1">
+                    Contact Sales
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 pt-20 pb-10 mt-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="md:col-span-1">
+                <a href="#" class="text-xl font-extrabold tracking-tight text-brand-900 mb-4 block">Impact<span class="text-brand-500">Link</span></a>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                    Engineering excellence for global social impact. Connecting the world's best talent with the world's biggest problems.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="h-10 w-10 rounded-full bg-slate-50 text-slate-600 flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 transition-colors"><i class="ph-fill ph-twitter-logo"></i></a>
+                    <a href="#" class="h-10 w-10 rounded-full bg-slate-50 text-slate-600 flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 transition-colors"><i class="ph-fill ph-linkedin-logo"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Platform</h4>
+                <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Opportunities</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">NGO Portal</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Impact Metrics</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Global Reach</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Company</h4>
+                <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Careers</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Impact Report</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Press Kit</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Partnerships</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-wider">Legal</h4>
+                <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-brand-600 transition-colors">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-100 text-center md:text-left text-sm text-slate-400 font-medium">
+            &copy; 2024 ImpactLink. Engineering excellence for global social impact. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

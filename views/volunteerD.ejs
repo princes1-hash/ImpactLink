@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'ImpactLink - Volunteer Dashboard' %></title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#4a3aff',       // Primary action color
+                            bg: '#f4f5f9',         // Main background
+                            sidebar: '#f8fafc',    // Sidebar background
+                            textMain: '#1e293b',   // Main text
+                            textMuted: '#64748b'   // Subtext
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased bg-brand-bg text-brand-textMain flex flex-col min-h-screen selection:bg-brand-blue selection:text-white">
+
+    <%- include('partials/navbar') %>
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <aside class="hidden lg:flex w-64 bg-brand-sidebar border-r border-slate-200 flex-col h-screen sticky top-0 shrink-0">
+            <div class="p-8 pb-6">
+                <h1 class="text-xl font-bold text-brand-blue tracking-tight">ImpactLink</h1>
+                <p class="text-xs font-medium text-brand-textMuted mt-1"><%= user.role === 'volunteer' ? 'Visionary Member' : 'Member' %></p>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a href="/volunteer/dashboard" class="flex items-center gap-3 px-4 py-3 bg-brand-blue text-white rounded-xl font-medium transition-colors shadow-sm shadow-brand-blue/20">
+                    <i class="ph ph-squares-four text-xl"></i>
+                    Dashboard
+                </a>
+                <a href="/volunteer/dashboard" class="flex items-center gap-3 px-4 py-3 text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-clipboard-text text-xl"></i>
+                    Applications
+                </a>
+                <a href="/impact/leaderboard" class="flex items-center gap-3 px-4 py-3 text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-chart-bar text-xl"></i>
+                    Impact Metrics
+                </a>
+                <a href="/opportunities" class="flex items-center gap-3 px-4 py-3 text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-buildings text-xl"></i>
+                    NGO Partners
+                </a>
+                <a href="/opportunities" class="flex items-center gap-3 px-4 py-3 text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-medal text-xl"></i>
+                    Rewards
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 space-y-1 mb-4">
+                <a href="/" class="flex items-center gap-3 px-4 py-2.5 text-sm text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-question text-lg"></i>
+                    Help Center
+                </a>
+                <a href="/logout" class="flex items-center gap-3 px-4 py-2.5 text-sm text-brand-textMuted hover:bg-slate-100 hover:text-brand-textMain rounded-xl font-medium transition-colors">
+                    <i class="ph ph-sign-out text-lg"></i>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto w-full">
+            <div class="max-w-[1200px] mx-auto p-6 lg:p-10">
+                
+                <header class="flex justify-between items-start mb-10">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-2">
+                            Welcome back, <%= user.name ? user.name.split(' ')[0] : 'Volunteer' %>
+                        </h2>
+                        <p class="text-brand-textMuted text-sm lg:text-base">
+                            Your contributions have impacted <%= stats.livesImpacted || 0 %> lives this month.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
+                            <i class="ph ph-bell text-lg"></i>
+                        </button>
+                        <button class="w-11 h-11 rounded-full border-2 border-white shadow-sm overflow-hidden focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                            <img src="<%= user.avatarUrl || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80' %>" alt="User Avatar" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex flex-col items-center justify-center relative overflow-hidden text-center">
+                        <div class="relative w-32 h-32 mb-4 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90 absolute inset-0">
+                                <circle cx="64" cy="64" r="52" stroke="#f1f5f9" stroke-width="12" fill="none" />
+                                <% const dashOffset = 326 - (326 * ((stats.impactScore || 0) / 100)); %>
+                                <circle cx="64" cy="64" r="52" stroke="#4a3aff" stroke-width="12" fill="none" stroke-dasharray="326" stroke-dashoffset="<%= dashOffset %>" stroke-linecap="round" />
+                            </svg>
+                            <div class="relative z-10 flex flex-col items-center">
+                                <span class="text-3xl font-bold text-brand-blue leading-none"><%= stats.impactScore || 0 %></span>
+                                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-1">Level <%= stats.level || 1 %></span>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Impact Score</h3>
+                        <p class="text-xs text-brand-textMuted mt-1">Top <%= stats.percentile || 5 %>% of global contributors</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i class="ph ph-clock text-2xl"></i>
+                            </div>
+                            <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
+                                +<%= stats.weeklyHours || 0 %>h this week
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-slate-900 mb-1"><%= stats.hours || 0 %></div>
+                            <p class="text-sm font-medium text-brand-textMuted mb-4">Volunteer Hours</p>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full w-[75%]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6">
+                            <i class="ph ph-files text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-slate-900 mb-1">
+                                <%= String(stats.activeApplications || 0).padStart(2, '0') %>
+                            </div>
+                            <p class="text-sm font-medium text-brand-textMuted mb-4">Active Applications</p>
+                            <div class="flex gap-2">
+                                <span class="bg-purple-50 text-purple-700 text-xs font-semibold px-3 py-1.5 rounded-lg">
+                                    <%= stats.pendingApplications || 0 %> Pending
+                                </span>
+                                <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg">
+                                    <%= stats.interviewingApplications || 0 %> Interview
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="flex justify-between items-end mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Top Picks for You</h3>
+                            <a href="/opportunities" class="text-brand-blue text-sm font-medium hover:underline">View all opportunities</a>
+                        </div>
+
+                        <% if (recommendedOpps && recommendedOpps.length > 0) { %>
+                            <% recommendedOpps.forEach(opp => { %>
+                                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex flex-col sm:flex-row group hover:shadow-md transition-shadow">
+                                    <div class="sm:w-[40%] h-48 sm:h-auto relative shrink-0">
+                                        <img src="<%= opp.imageUrl || 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80' %>" alt="<%= opp.title %>" class="w-full h-full object-cover">
+                                        
+                                        <% 
+                                            let matchScore = opp.matchScore || opp.matchPercentage || 90;
+                                            let badgeColor = 'bg-slate-100 border-slate-200 text-slate-700';
+                                            let iconColor = 'text-slate-500';
+                                            
+                                            if (matchScore >= 85) {
+                                                badgeColor = 'bg-emerald-50 border-emerald-200 text-emerald-800';
+                                                iconColor = 'text-emerald-500';
+                                            } else if (matchScore >= 70) {
+                                                badgeColor = 'bg-blue-50 border-blue-200 text-blue-800';
+                                                iconColor = 'text-blue-500';
+                                            } else if (matchScore >= 40) {
+                                                badgeColor = 'bg-amber-50 border-amber-200 text-amber-800';
+                                                iconColor = 'text-amber-500';
+                                            }
+                                        %>
+                                        <div class="absolute top-4 left-4 <%= badgeColor %> border backdrop-blur-md text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
+                                            <i class="ph-fill ph-sparkle <%= iconColor %>"></i>
+                                            <%= matchScore %>% Match
+                                        </div>
+                                    </div>
+                                    <div class="p-6 sm:p-8 flex flex-col justify-center flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <span class="text-[10px] font-bold tracking-widest text-slate-500 uppercase"><%= opp.category || 'Category' %></span>
+                                            
+                                            <form action="/opportunities/<%= opp._id %>/save" method="POST">
+                                                <button type="submit" class="text-slate-400 hover:text-brand-blue transition-colors focus:outline-none">
+                                                    <i class="ph ph-bookmark-simple text-xl"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        <h4 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-blue transition-colors"><%= opp.title %></h4>
+                                        <p class="text-brand-textMuted text-sm mb-4 line-clamp-2">
+                                            <%= opp.description %>
+                                        </p>
+                                        
+                                        <% 
+                                            let userSkills = user.skills || [];
+                                            let oppSkills = opp.skillsRequired || [];
+                                            let userInterests = user.interests || [];
+                                        %>
+                                        <div class="flex gap-2 mb-5">
+                                            <% if(userSkills.some(s => oppSkills.includes(s))) { %>
+                                                <span class="text-[10px] font-semibold bg-slate-50 text-slate-600 px-2 py-1 rounded border border-slate-100">Skills Match</span>
+                                            <% } %>
+                                            <% if(userInterests.includes(opp.category)) { %>
+                                                <span class="text-[10px] font-semibold bg-slate-50 text-slate-600 px-2 py-1 rounded border border-slate-100">Cause Match</span>
+                                            <% } %>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-4 text-sm font-medium text-slate-600 mt-auto">
+                                            <div class="flex items-center gap-1.5">
+                                                <i class="ph ph-map-pin text-slate-400"></i>
+                                                <span class="capitalize"><%= opp.locationType || opp.location || 'Remote' %></span>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <i class="ph ph-calendar-blank text-slate-400"></i>
+                                                Starts <%= opp.startDate ? new Date(opp.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Soon' %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        <% } else { %>
+                            <div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-sm">
+                                <p class="text-slate-500 font-medium mb-4">Update your profile skills to see personalized opportunities.</p>
+                                <form action="/volunteer/skills" method="POST" class="max-w-md mx-auto skill-form">
+                                    <input name="skills" type="text" value="<%= (user.skills || []).join(', ') %>" placeholder="e.g. React, Community Outreach, Fundraising" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm mb-3 focus:outline-none focus:ring-1 focus:ring-brand-blue">
+                                    <div class="flex justify-center">
+                                        <button type="submit" class="bg-brand-blue text-white px-5 py-2 rounded-lg text-sm font-semibold">Save Skills</button>
+                                    </div>
+                                </form>
+                            </div>
+                        <% } %>
+
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="flex items-end mb-6">
+                            <h3 class="text-xl font-bold text-slate-900">Activity Timeline</h3>
+                        </div>
+                        
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 relative">
+                            <% if (timeline && timeline.length > 0) { %>
+                                <div class="absolute left-[39px] sm:left-[47px] top-10 bottom-24 w-px bg-slate-200"></div>
+
+                                <div class="space-y-8 relative z-10">
+                                    <% timeline.forEach((log, index) => { %>
+                                        <div class="flex gap-4 sm:gap-6">
+                                            <div class="relative mt-1 shrink-0">
+                                                <% 
+                                                    let colorClass = 'bg-brand-blue';
+                                                    if(log.type === 'milestone') colorClass = 'bg-purple-500';
+                                                    if(log.type === 'confirmation') colorClass = 'bg-emerald-400';
+                                                    if(log.type === 'view') colorClass = 'bg-slate-200';
+                                                %>
+                                                <div class="w-3 h-3 rounded-full <%= colorClass %> ring-4 ring-white shadow-sm"></div>
+                                            </div>
+                                            <div>
+                                                <div class="text-xs font-semibold text-slate-500 mb-1">
+                                                    <%= new Date(log.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %>
+                                                </div>
+                                                <h5 class="text-sm font-bold text-slate-900 mb-1"><%= log.actionTitle %></h5>
+                                                <p class="text-xs text-brand-textMuted leading-relaxed"><%= log.description %></p>
+                                            </div>
+                                        </div>
+                                    <% }) %>
+                                </div>
+
+                                <button class="w-full mt-8 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                    Load Full History
+                                </button>
+                            <% } else { %>
+                                <p class="text-center text-sm text-slate-500 py-8">Your impact journey starts here. No recent activity.</p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 py-12 mt-auto">
+                <div class="max-w-[1200px] mx-auto px-6 lg:px-10">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                        <div class="md:col-span-1 pr-4">
+                            <h2 class="text-xl font-bold text-brand-blue mb-4">ImpactLink</h2>
+                            <p class="text-sm text-brand-textMuted leading-relaxed">
+                                Engineering excellence for global social impact. Connect with NGOs and scale your vision.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Platform</h4>
+                            <ul class="space-y-3">
+                                <li><a href="/opportunities" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Opportunities</a></li>
+                                <li><a href="/opportunities" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">NGO Portal</a></li>
+                                <li><a href="/impact/leaderboard" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Global Impact</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Legal</h4>
+                            <ul class="space-y-3">
+                                <li><a href="/" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Privacy Policy</a></li>
+                                <li><a href="/" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Community</h4>
+                            <ul class="space-y-3">
+                                <li><a href="/impact/leaderboard" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Impact Report</a></li>
+                                <li><a href="/" class="text-sm text-slate-500 hover:text-brand-blue transition-colors">Careers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center border-t border-slate-100 pt-8">
+                        <p class="text-sm text-slate-400">&copy; 2026 ImpactLink. Engineering excellence for global social impact.</p>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.skill-form').forEach(form => {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const skills = form.querySelector('input[name="skills"]').value;
+                    try {
+                        const res = await fetch('/volunteer/api/skills', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ skills })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            showToast('Skills saved', 'success');
+                            setTimeout(() => window.location.reload(), 900);
+                        } else {
+                            showToast('Failed to save skills', 'error');
+                        }
+                    } catch (err) {
+                        showToast('Network error', 'error');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

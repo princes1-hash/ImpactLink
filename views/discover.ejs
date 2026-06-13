@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { primary: '#3a2cd1', bg: '#f6f7fb', text: '#1e293b', muted: '#64748b' } } } }
+        }
+    </script>
+</head>
+<body class="antialiased bg-brand-bg text-brand-text font-sans flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <main class="flex-1 w-full max-w-[1400px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
+        
+        <section class="text-center max-w-3xl mx-auto mb-16">
+            <h1 class="text-5xl lg:text-6xl font-bold text-slate-900 mb-6 tracking-tight">
+                Discover Your Next <span class="text-brand-primary">Impact.</span>
+            </h1>
+            <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                Connect with world-class NGOs and leverage your professional skills to solve global challenges through AI-matched opportunities.
+            </p>
+
+            <form action="/opportunities" method="GET" id="filterForm">
+                
+                <div class="bg-white p-2 rounded-2xl shadow-lg shadow-slate-200/50 flex items-center mb-8 border border-slate-100">
+                    <div class="pl-4 text-brand-primary flex items-center justify-center">
+                        <i class="ph-bold ph-magnifying-glass text-xl"></i>
+                    </div>
+                    <input type="text" name="q" value="<%= query.q || '' %>" placeholder="Search by cause, NGO, or specific skill..." 
+                        class="flex-1 px-4 py-3 bg-transparent text-slate-700 placeholder-slate-400 focus:outline-none text-[15px]">
+                    <button type="submit" class="bg-brand-primary text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 hover:bg-[#2c1eb3] transition-colors">
+                        Explore
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    
+                    <select name="type" onchange="document.getElementById('filterForm').submit()" class="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-full text-sm font-medium focus:outline-none focus:border-brand-primary cursor-pointer">
+                        <option value="">Any Work Type</option>
+                        <option value="remote" <%= query.type === 'remote' ? 'selected' : '' %>>Remote</option>
+                        <option value="hybrid" <%= query.type === 'hybrid' ? 'selected' : '' %>>Hybrid</option>
+                        <option value="on-site" <%= query.type === 'on-site' ? 'selected' : '' %>>On-Site</option>
+                    </select>
+
+                    <select name="cause" onchange="document.getElementById('filterForm').submit()" class="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-full text-sm font-medium focus:outline-none focus:border-brand-primary cursor-pointer">
+                        <option value="">All Causes</option>
+                        <option value="Technology" <%= query.cause === 'Technology' ? 'selected' : '' %>>Technology & Data</option>
+                        <option value="Education" <%= query.cause === 'Education' ? 'selected' : '' %>>Education</option>
+                        <option value="Environment" <%= query.cause === 'Environment' ? 'selected' : '' %>>Environment</option>
+                        <option value="Health" <%= query.cause === 'Health' ? 'selected' : '' %>>Health & Medicine</option>
+                    </select>
+
+                    <select name="duration" onchange="document.getElementById('filterForm').submit()" class="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-full text-sm font-medium focus:outline-none focus:border-brand-primary cursor-pointer">
+                        <option value="">Any Commitment</option>
+                        <option value="short" <%= query.duration === 'short' ? 'selected' : '' %>>1-10 hrs/week</option>
+                        <option value="medium" <%= query.duration === 'medium' ? 'selected' : '' %>>11-20 hrs/week</option>
+                        <option value="long" <%= query.duration === 'long' ? 'selected' : '' %>>20+ hrs/week</option>
+                    </select>
+
+                    <select name="sort" onchange="document.getElementById('filterForm').submit()" class="bg-indigo-50 border border-indigo-100 text-brand-primary px-4 py-2.5 rounded-full text-sm font-medium focus:outline-none cursor-pointer">
+                        <option value="newest" <%= query.sort === 'newest' ? 'selected' : '' %>>Sort: Newest</option>
+                        <option value="impactful" <%= query.sort === 'impactful' ? 'selected' : '' %>>Sort: Most Impactful</option>
+                        <option value="oldest" <%= query.sort === 'oldest' ? 'selected' : '' %>>Sort: Oldest</option>
+                    </select>
+
+                    <% if (Object.keys(query).length > 0) { %>
+                        <a href="/opportunities" class="text-brand-primary font-medium text-sm ml-2 hover:underline">Clear all</a>
+                    <% } %>
+                </div>
+            </form>
+        </section>
+
+        <div class="flex items-center justify-between mb-8 text-sm font-medium text-slate-500">
+            <p>Showing <%= opportunities.length %> of <%= totalOpportunities %> opportunities</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            
+            <% if (opportunities.length > 0) { %>
+                <% opportunities.forEach(opp => { %>
+                    <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-slate-100 flex flex-col hover:shadow-md transition-shadow relative">
+                        
+                        <div class="relative h-56 w-full bg-slate-200">
+                            <% 
+                                let imgUrl = "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80";
+                                if(opp.category === 'Technology') imgUrl = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80";
+                                if(opp.category === 'Education') imgUrl = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80";
+                            %>
+                            <img src="<%= imgUrl %>" alt="<%= opp.title %>" class="w-full h-full object-cover">
+                            
+                            <% if(currentUser && currentUser.role === 'volunteer' && opp.matchPercentage) { %>
+                                <div class="absolute top-4 left-4 bg-white/95 backdrop-blur text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
+                                    <i class="ph-fill ph-sparkle text-emerald-500"></i> <%= opp.matchPercentage %>% Match
+                                </div>
+                            <% } %>
+                            
+                            <form action="/opportunities/<%= opp._id %>/save" method="POST" class="absolute top-4 right-4">
+                                <button type="submit" class="w-9 h-9 bg-white/95 backdrop-blur rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 shadow-sm transition-colors">
+                                    <i class="ph ph-heart text-lg"></i>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-6 h-6 rounded-md bg-slate-900 flex items-center justify-center text-[8px] text-white font-bold tracking-tighter">NGO</div>
+                                <span class="text-xs font-medium text-slate-600 truncate"><%= opp.ngo ? opp.ngo.organizationName : 'Partner NGO' %></span>
+                                <% if(opp.ngo && opp.ngo.verificationStatus === 'verified') { %>
+                                    <i class="ph-fill ph-seal-check text-brand-primary text-xs" title="Verified"></i>
+                                <% } %>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-slate-900 mb-3 leading-snug line-clamp-2"><%= opp.title %></h3>
+                            <p class="text-sm text-slate-500 mb-6 line-clamp-2 leading-relaxed">
+                                <%= opp.description %>
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-8 mt-auto">
+                                <span class="bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1.5 rounded-md">
+                                    <%= opp.category %>
+                                </span>
+                                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1.5 rounded-md">
+                                    <i class="ph ph-clock mr-1"></i><%= opp.hoursPerWeek %> HR/WK
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                                <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                    <i class="ph ph-map-pin text-sm"></i> <span class="capitalize"><%= opp.locationType %></span>
+                                </div>
+                                <a href="/opportunities/<%= opp._id %>" class="text-brand-primary text-sm font-bold hover:underline">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                    <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph-fill ph-magnifying-glass text-3xl text-slate-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">No opportunities found</h3>
+                    <p class="text-slate-500 mb-6">Try adjusting your filters or search terms to find more results.</p>
+                    <a href="/opportunities" class="bg-white border border-slate-200 text-slate-700 px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors">
+                        Clear all filters
+                    </a>
+                </div>
+            <% } %>
+
+        </div>
+
+        <% if (totalPages > 1) { %>
+            <div class="flex justify-center items-center gap-2 mb-10">
+                <% if (currentPage > 1) { %>
+                    <a href="?page=<%= currentPage - 1 %>&q=<%= query.q || '' %>&cause=<%= query.cause || '' %>" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph-bold ph-caret-left"></i>
+                    </a>
+                <% } %>
+
+                <% for(let i = 1; i <= totalPages; i++) { %>
+                    <a href="?page=<%= i %>&q=<%= query.q || '' %>&cause=<%= query.cause || '' %>" 
+                       class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-colors
+                       <%= i === currentPage ? 'bg-brand-primary text-white shadow-md' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' %>">
+                        <%= i %>
+                    </a>
+                <% } %>
+
+                <% if (currentPage < totalPages) { %>
+                    <a href="?page=<%= currentPage + 1 %>&q=<%= query.q || '' %>&cause=<%= query.cause || '' %>" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph-bold ph-caret-right"></i>
+                    </a>
+                <% } %>
+            </div>
+        <% } %>
+
+    </main>
+
+  
+
+</body>
+</html>

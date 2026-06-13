@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImpactLink - Volunteer Profile</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            primary: '#3a2cd1',    // Main indigo/blue
+                            bg: '#f4f5f9',         // Main background
+                            text: '#1e293b',       // Main text
+                            muted: '#64748b'       // Muted text
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased bg-brand-bg text-brand-text font-sans flex flex-col min-h-screen">
+
+    <%- include('partials/navbar') %>
+
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-6 py-8">
+        
+        <div class="flex items-center justify-between mb-8">
+            <div class="text-[11px] font-bold text-slate-500 tracking-widest uppercase">
+                VOLUNTEER PORTAL / PROFILE
+            </div>
+            
+            <div class="bg-slate-200/60 p-1 rounded-full flex text-sm font-medium">
+                <button class="bg-white text-brand-primary px-4 py-1.5 rounded-full shadow-sm">Private View</button>
+                <button class="text-slate-500 hover:text-slate-700 px-4 py-1.5 rounded-full transition-colors">Public View</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="space-y-6">
+                
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    
+                    <div class="relative mb-4">
+                        <div class="w-32 h-32 rounded-3xl overflow-hidden bg-slate-800">
+                            <img src="<%= user.avatarUrl || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80' %>" alt="<%= user.name || user.organizationName || 'Profile' %>" class="w-full h-full object-cover opacity-90">
+                        </div>
+                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-full whitespace-nowrap border-2 border-white shadow-sm flex items-center gap-1">
+                            <i class="ph-fill ph-check-circle"></i> <%= user.verificationStatus === 'verified' ? 'VERIFIED' : 'Member' %>
+                        </div>
+                    </div>
+
+                    <h1 class="text-2xl font-bold text-slate-900 mt-2 mb-1"><%= user.name || user.organizationName || 'Your Name' %></h1>
+                    <p class="text-sm font-medium text-brand-primary mb-6"><%= user.role === 'ngo' ? 'NGO' : 'Volunteer' %></p>
+                    
+                    <p class="text-sm text-slate-600 leading-relaxed mb-8"><%= user.bio || 'Passionate about making an impact.' %></p>
+
+                    <div class="flex gap-3 mb-8">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
+                            <i class="ph ph-link text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
+                            <i class="ph ph-code text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
+                            <i class="ph ph-user text-lg"></i>
+                        </a>
+                    </div>
+
+                    <div class="w-full bg-emerald-50 border border-emerald-100 rounded-xl py-3 px-4 flex items-center justify-center gap-2 text-emerald-700 text-sm font-medium">
+                        <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                        Available for high-impact projects
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                    <h3 class="flex items-center gap-2 text-sm font-bold text-brand-primary mb-6">
+                        <i class="ph-bold ph-seal-check text-lg"></i> Certifications
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-shield-check text-slate-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Ethical AI Practitioner</h4>
+                                <p class="text-xs text-slate-500">IEEE Standards Association</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-leaf text-slate-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900">Sustainable Tech Lead</h4>
+                                <p class="text-xs text-slate-500">Green Software Foundation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-2 space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 border-l-4 border-l-brand-primary">
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Projects</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-brand-primary">15</span>
+                            <span class="text-sm font-medium text-slate-500">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 border-l-4 border-l-emerald-500">
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Lives Impacted</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-emerald-600">1,240</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 border-l-4 border-l-purple-600">
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Volunteering</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-purple-700">250+</span>
+                            <span class="text-sm font-medium text-slate-500">Hours</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Skills & Endorsements</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <% (user.skills || []).forEach(skill => { %>
+                            <div class="bg-indigo-50 border border-indigo-100 rounded-full px-4 py-2 flex items-center gap-3">
+                                <span class="text-sm font-medium text-brand-primary"><%= skill %></span>
+                            </div>
+                        <% }) %>
+                        <% if (!(user.skills && user.skills.length)) { %>
+                            <div class="text-sm text-slate-500">No skills added yet.</div>
+                        <% } %>
+                    </div>
+                    <% if (user.role === 'volunteer') { %>
+                        <form action="/volunteer/skills" method="POST" class="mt-4 skill-form">
+                            <label class="text-xs text-slate-500 mb-2 block">Edit your skills (comma-separated)</label>
+                            <div class="flex gap-2">
+                                <input name="skills" type="text" value="<%= (user.skills || []).join(', ') %>" placeholder="e.g. React, Node.js, Outreach" class="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-primary">
+                                <button type="submit" class="bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-semibold">Save</button>
+                            </div>
+                        </form>
+                    <% } %>
+                </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.skill-form').forEach(form => {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const skills = form.querySelector('input[name="skills"]').value;
+                    try {
+                        const res = await fetch('/volunteer/api/skills', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ skills })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            showToast('Skills saved', 'success');
+                            setTimeout(() => window.location.reload(), 900);
+                        } else {
+                            showToast('Failed to save skills', 'error');
+                        }
+                    } catch (err) {
+                        showToast('Network error', 'error');
+                    }
+                });
+            });
+        });
+    </script>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Achievements & Badges</h3>
+                    <div class="flex flex-wrap gap-8">
+                        
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-100 flex items-center justify-center text-emerald-600 shadow-inner">
+                                <i class="ph-fill ph-tree text-3xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800">Eco-Warrior</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 border-2 border-blue-100 flex items-center justify-center text-blue-600 shadow-inner">
+                                <i class="ph-fill ph-hand-heart text-3xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800">Code for Good</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-20 h-20 rounded-full bg-purple-50 border-2 border-purple-100 flex items-center justify-center text-purple-600 shadow-inner">
+                                <i class="ph-fill ph-trophy text-3xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800">Top 1%</span>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-20 h-20 rounded-full bg-red-50 border-2 border-red-100 flex items-center justify-center text-red-600 shadow-inner">
+                                <i class="ph-bold ph-asterisk text-3xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800">First Responder</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 relative">
+                    <h3 class="text-xl font-bold text-slate-900 mb-8">Impact History</h3>
+                    
+                    <div class="absolute left-[50px] top-[90px] bottom-[50px] w-0.5 bg-slate-200"></div>
+
+                    <div class="space-y-10 relative z-10">
+                        
+                        <div class="flex gap-6">
+                            <div class="w-10 h-10 rounded-full bg-brand-primary flex items-center justify-center text-white shrink-0 mt-1 border-4 border-white shadow-sm">
+                                <i class="ph-fill ph-tree-evergreen text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                    <h4 class="text-base font-bold text-slate-900">Urban Re-forestation Platform</h4>
+                                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md uppercase tracking-wider">Mar 2023 - Present</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Architected a scalable IoT platform for monitoring urban tree health. Collaborated with GreenCities NGO to deploy sensors across 5 major cities.
+                                </p>
+                                <div class="flex gap-2">
+                                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded uppercase tracking-wide">Sustainability</span>
+                                    <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded uppercase tracking-wide">IoT</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white shrink-0 mt-1 border-4 border-white shadow-sm">
+                                <i class="ph-fill ph-bank text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                    <h4 class="text-base font-bold text-slate-900">NGO Resource Manager</h4>
+                                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md uppercase tracking-wider">Oct 2022 - Jan 2023</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Developed a transparent resource allocation dashboard using blockchain technology. Enabled real-time tracking of aid distribution for global disaster relief.
+                                </p>
+                                <div class="flex gap-2">
+                                    <span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded uppercase tracking-wide">Governance</span>
+                                    <span class="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-1 rounded uppercase tracking-wide">Blockchain</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-12">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                
+                <div class="md:col-span-1 pr-6">
+                    <h2 class="text-xl font-bold text-brand-primary mb-4">ImpactLink</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Connecting visionary engineers with world-changing social impact projects. Precision engineering for the greater good.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900 mb-4">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-slate-600 hover:text-brand-primary transition-colors">NGO Portal</a></li>
+                        <li><a href="#" class="text-sm text-slate-600 hover:text-brand-primary transition-colors">Impact Report</a></li>
+                        <li><a href="#" class="text-sm text-slate-600 hover:text-brand-primary transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900 mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-slate-600 hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-sm text-slate-600 hover:text-brand-primary transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-100 pt-8 text-xs text-slate-500">
+                &copy; 2024 ImpactLink. Engineering excellence for global social impact.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
